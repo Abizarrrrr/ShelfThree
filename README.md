@@ -32,3 +32,13 @@ Proyek aplikasi web ini dikembangkan untuk memenuhi Ujian Akhir Semester (UAS) m
 * **Server Lokal:** XAMPP / Laragon
 * **Editor:** Visual Studio Code
 
+
+**Panduan Penempatan File**
+---
+1. **Controller:** Simpan file PHP pengatur logika dan alur di folder 'app/Controllers/'
+2. **Model:** Simpan file PHP penghubung database di folder 'app/Models/'
+3. **View:** Simpan file tampilan (HTML/PHP) di folder 'app/Views/'
+4. **Assets (Public):** Simpan file pengatur style (CSS, Image) di 'public/css/' dan script (JS) di 'public/js/'
+5. **Konfigurasi & Routing:** Simpan pengaturan connection di folder 'config/' dan URL di folder 'routes/'
+
+
