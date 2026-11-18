@@ -3,7 +3,7 @@
 
 Proyek aplikasi web ini dikembangkan untuk memenuhi Ujian Akhir Semester (UAS) mata kuliah **Perancangan dan Pemrograman Web** (Program Studi Ilmu Komputer. Universitas Negeri Jakarta).
 
-**Anggota Kelompok & Peran
+**Anggota Kelompok & Peran**
 ---
 
 |  Nama Anggota  |  NIM  |  Peran Utama & Tanggung Jawab  |
@@ -15,13 +15,13 @@ Proyek aplikasi web ini dikembangkan untuk memenuhi Ujian Akhir Semester (UAS) m
 |  Satya Firman Ashari  |  1313625041  |  Model / Integrasi Data  |
 |  Muhamad Argo Iman  |  1313625055  |  REST API Developer  |
 
-**Fitur Inti Apilkasi
+**Fitur Inti Apilkasi**
 ---
 1. **Katalog dan Detail Buku**
 2. **Peminjaman Buku**
 3. **Riwayat Peminjaman dan Pengembalian**
 
-**Tech Stack
+**Tech Stack**
 ---
 * **Bahasa Pemrograman:** PHP Native
 * **Arsitektur:** Model-View-Controller (MVC)
