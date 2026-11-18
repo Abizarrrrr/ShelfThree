@@ -33,7 +33,7 @@ Proyek aplikasi web ini dikembangkan untuk memenuhi Ujian Akhir Semester (UAS) m
 * **Editor:** Visual Studio Code
 
 
-**Panduan Penempatan File**
+**Penempatan File**
 ---
 1. **Controller:** Simpan file PHP pengatur logika dan alur di folder 'app/Controllers/'
 2. **Model:** Simpan file PHP penghubung database di folder 'app/Models/'
@@ -42,3 +42,5 @@ Proyek aplikasi web ini dikembangkan untuk memenuhi Ujian Akhir Semester (UAS) m
 5. **Konfigurasi & Routing:** Simpan pengaturan connection di folder 'config/' dan URL di folder 'routes/'
 
 
+**Alur Kerja Git**
+---
