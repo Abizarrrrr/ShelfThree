@@ -80,12 +80,12 @@ Proyek aplikasi web ini dikembangkan untuk memenuhi Ujian Akhir Semester (UAS) m
    * **Cara VSCode:** <br />
      * Klik **Source Control** di tab kiri
      * Klik tanda (+) di file yang berubah
-     * Tulis deskripsi singkat di kotak Message
-     * Klik **Publish Branch** atau **Sync Changes** (Push)
+     * Tulis deskripsi singkat di kotak Message, lalu klik **Commit** (icon centang)
+     * Klik **More Actions** (icon titik tiga), lalu pilih **Push** dan pilih **OK**
 
 6. **Buat Pull Request di GitHub** <br />
    * Buka repo di browser GitHub
-   * Klik tombol hijau **Compare & pull request**
+   * Klik tombol hijau **Compare & pull request** di banner kuning
    * Tulis deskripsi singkat perubahan
    * Klik tombol **Create pull request**
    * Perubahan akan di-review oleh anggota lain
