@@ -1,5 +1,4 @@
 # ShelfThree - Sistem Peminjaman Buku Berbasis Web
----
 
 Proyek aplikasi web ini dikembangkan untuk memenuhi Ujian Akhir Semester (UAS) mata kuliah **Perancangan dan Pemrograman Web** (Program Studi Ilmu Komputer. Universitas Negeri Jakarta).
 
