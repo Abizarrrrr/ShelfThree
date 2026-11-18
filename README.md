@@ -16,7 +16,7 @@ Proyek aplikasi web ini dikembangkan untuk memenuhi Ujian Akhir Semester (UAS) m
 |  Muhamad Argo Iman  |  1313625055  |  REST API Developer  |
 
 
-**Fitur Inti Apilkasi**
+**Fitur Inti Aplikasi**
 ---
 1. **Katalog dan Detail Buku**
 2. **Peminjaman Buku**
