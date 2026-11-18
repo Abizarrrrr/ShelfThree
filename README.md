@@ -46,46 +46,46 @@ Proyek aplikasi web ini dikembangkan untuk memenuhi Ujian Akhir Semester (UAS) m
 ---
 1. **Clone Repository**
    Hanya dilakukan di awal.
-   1. Buka terminal, masuk ke directory folder htdocs (misal: cd: C:\xampp\htdocs)
-   2. Ketik: git clone (url repo ShelfThree)
-   3. Masuk ke VSCode, lalu open folder ShelfThree di folder htdocs
+   * Buka terminal, masuk ke directory folder htdocs (misal: cd: C:\xampp\htdocs)
+   * Ketik: git clone (url repo ShelfThree)
+   * Masuk ke VSCode, lalu open folder ShelfThree di folder htdocs
 
-2. **Sinkronisasi / Update Sebelum Mulai (Pull)**
+3. **Sinkronisasi / Update Sebelum Mulai (Pull)**
    Pastikan code selalu di-update.
-   * Cara Terminal / CMD:
+   * **Cara Terminal / CMD:**
      * Ketik: git pull origin main
-   * Cara VSCode:
-     1. Buka **Source Control** (icon cabang di tab kiri)
-     2. Klik **More Actions** (icon titik tiga), pilih **Pull**
+   * **Cara VSCode:**
+     * Buka **Source Control** (icon cabang di tab kiri)
+     * Klik **More Actions** (icon titik tiga), pilih **Pull**
 
-3. **Buat & Pindah Branch**
+4. **Buat & Pindah Branch**
    Harus dilakukan agar tidak merusak/menabrak kode utama.
-   * Cara Terminal / CMD:
+   * **Cara Terminal / CMD:**
      * Ketik: git checkout -b (nama-branch)
-   * Cara VSCode:
-     1. Klik nama branch aktif (pojok kiri bawah)
-     2. Pilih **Create new branch** , lalu ketik (nama-branch) dan enter
+   * **Cara VSCode:**
+     * Klik nama branch aktif (pojok kiri bawah)
+     * Pilih **Create new branch** , lalu ketik (nama-branch) dan enter
 
-4. **Tulis & Edit Code**
+5. **Tulis & Edit Code**
    Dikerjakan di branch yang dibuat sesuai dengan pembagian folder MVC.
 
-5. **Simpan dan Kirim Perubahan (Stage, Commit, dan Push**
+6. **Simpan dan Kirim Perubahan (Stage, Commit, dan Push**
    Dilakukan setelah mengedit code di branch yang dibuat.
-   * Cara Terminal / CMD:
+   * **Cara Terminal / CMD:**
      * Ketik:
          git status
          git add (ketik: "." kalau kirim semua file, ketik: "nama-file" kalau hanya kirim beberapa file saja)
          git commit -m "(Deskripsi singkat perubahan/pekerjaan)"
          git push -u origin (nama-branch)
-   * Cara VSCode:
-     1. Klik **Source Control** di tab kiri
-     2. Klik tanda (+) di file yang berubah
-     3. Tulis deskripsi singkat di kotak Message
-     4. Klik **Publish Branch** atau **Sync Changes** (Push)
+   * **Cara VSCode:**
+     * Klik **Source Control** di tab kiri
+     * Klik tanda (+) di file yang berubah
+     * Tulis deskripsi singkat di kotak Message
+     * Klik **Publish Branch** atau **Sync Changes** (Push)
 
-6. **Buat Pull Request di GitHub**
-   1. Buka repo di browser GitHub
-   2. Klik tombol hijau **Compare & pull request**
-   3. Tulis deskripsi singkat perubahan
-   4. Klik tombol **Create pull request**
-   5. Perubahan akan di-review oleh anggota lain
+7. **Buat Pull Request di GitHub**
+   * Buka repo di browser GitHub
+   * Klik tombol hijau **Compare & pull request**
+   * Tulis deskripsi singkat perubahan
+   * Klik tombol **Create pull request**
+   * Perubahan akan di-review oleh anggota lain
