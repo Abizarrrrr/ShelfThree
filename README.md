@@ -72,7 +72,7 @@ Proyek aplikasi web ini dikembangkan untuk memenuhi Ujian Akhir Semester (UAS) m
 5. **Simpan dan Kirim Perubahan (Stage, Commit, dan Push** <br />
    Dilakukan setelah mengedit code di branch yang dibuat.
    * **Cara Terminal / CMD:**
-     * Ketik:
+     * Ketik: <br />
          git status <br />
          git add (ketik: "." kalau kirim semua file, ketik: "nama-file" kalau hanya kirim beberapa file saja) <br />
          git commit -m "(Deskripsi singkat perubahan/pekerjaan)" <br />
