@@ -46,25 +46,25 @@ Proyek aplikasi web ini dikembangkan untuk memenuhi Ujian Akhir Semester (UAS) m
 ---
 1. **Clone Repository**
    Hanya dilakukan di awal.
-   a. Buka terminal, masuk ke directory folder htdocs (misal: cd: C:\xampp\htdocs)
-   b. Ketik: git clone (url repo ShelfThree)
-   c. Masuk ke VSCode, lalu open folder ShelfThree di folder htdocs
+   1. Buka terminal, masuk ke directory folder htdocs (misal: cd: C:\xampp\htdocs)
+   2. Ketik: git clone (url repo ShelfThree)
+   3. Masuk ke VSCode, lalu open folder ShelfThree di folder htdocs
 
 2. **Sinkronisasi / Update Sebelum Mulai (Pull)**
    Pastikan code selalu di-update.
    * Cara Terminal / CMD:
      * Ketik: git pull origin main
    * Cara VSCode:
-     a. Buka **Source Control** (icon cabang di tab kiri)
-     b. Klik **More Actions** (icon titik tiga), pilih **Pull**
+     1. Buka **Source Control** (icon cabang di tab kiri)
+     2. Klik **More Actions** (icon titik tiga), pilih **Pull**
 
 3. **Buat & Pindah Branch**
    Harus dilakukan agar tidak merusak/menabrak kode utama.
    * Cara Terminal / CMD:
      * Ketik: git checkout -b (nama-branch)
    * Cara VSCode:
-     a. Klik nama branch aktif (pojok kiri bawah)
-     b. Pilih **Create new branch** , lalu ketik (nama-branch) dan enter
+     1. Klik nama branch aktif (pojok kiri bawah)
+     2. Pilih **Create new branch** , lalu ketik (nama-branch) dan enter
 
 4. **Tulis & Edit Code**
    Dikerjakan di branch yang dibuat sesuai dengan pembagian folder MVC.
@@ -72,20 +72,20 @@ Proyek aplikasi web ini dikembangkan untuk memenuhi Ujian Akhir Semester (UAS) m
 5. **Simpan dan Kirim Perubahan (Stage, Commit, dan Push**
    Dilakukan setelah mengedit code di branch yang dibuat.
    * Cara Terminal / CMD:
-     a. Ketik:
+     * Ketik:
          git status
          git add (ketik: "." kalau kirim semua file, ketik: "nama-file" kalau hanya kirim beberapa file saja)
          git commit -m "(Deskripsi singkat perubahan/pekerjaan)"
          git push -u origin (nama-branch)
    * Cara VSCode:
-     a. Klik **Source Control** di tab kiri
-     b. Klik tanda (+) di file yang berubah
-     c. Tulis deskripsi singkat di kotak Message
-     d. Klik **Publish Branch** atau **Sync Changes** (Push)
+     1. Klik **Source Control** di tab kiri
+     2. Klik tanda (+) di file yang berubah
+     3. Tulis deskripsi singkat di kotak Message
+     4. Klik **Publish Branch** atau **Sync Changes** (Push)
 
 6. **Buat Pull Request di GitHub**
-   a. Buka repo di browser GitHub
-   b. Klik tombol hijau **Compare & pull request**
-   c. Tulis deskripsi singkat perubahan
-   d. Klik tombol **Create pull request**
-   e. Perubahan akan di-review oleh anggota lain
+   1. Buka repo di browser GitHub
+   2. Klik tombol hijau **Compare & pull request**
+   3. Tulis deskripsi singkat perubahan
+   4. Klik tombol **Create pull request**
+   5. Perubahan akan di-review oleh anggota lain
