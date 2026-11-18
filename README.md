@@ -73,10 +73,10 @@ Proyek aplikasi web ini dikembangkan untuk memenuhi Ujian Akhir Semester (UAS) m
    Dilakukan setelah mengedit code di branch yang dibuat.
    * **Cara Terminal / CMD:**
      * Ketik:
-         git status
-         git add (ketik: "." kalau kirim semua file, ketik: "nama-file" kalau hanya kirim beberapa file saja)
-         git commit -m "(Deskripsi singkat perubahan/pekerjaan)"
-         git push -u origin (nama-branch)
+         git status <br />
+         git add (ketik: "." kalau kirim semua file, ketik: "nama-file" kalau hanya kirim beberapa file saja) <br />
+         git commit -m "(Deskripsi singkat perubahan/pekerjaan)" <br />
+         git push -u origin (nama-branch) <br />
    * **Cara VSCode:** <br />
      * Klik **Source Control** di tab kiri
      * Klik tanda (+) di file yang berubah
