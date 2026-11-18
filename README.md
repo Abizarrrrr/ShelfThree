@@ -42,7 +42,7 @@ Proyek aplikasi web ini dikembangkan untuk memenuhi Ujian Akhir Semester (UAS) m
 4. **Assets (Public):** Simpan file pengatur style tampilan yaitu CSS di 'public/css/' , gambar di 'public/img/', dan JS di 'public/js/'
 5. **REST API, Konfigurasi & Routing:** Simpan pengaturan API di 'app/Controllers/Api/', connection di folder 'config/', dan URL di folder 'routes/'
 
-###Catatan File: file .gitkeep di beberapa folder hanya berfungsi agar folder kosong tetap terdeteksi dalam Git.
+***Catatan: file .gitkeep di beberapa folder hanya berfungsi agar folder kosong tetap terdeteksi dalam Git.***
 
 **Alur Kerja Git**
 ---
