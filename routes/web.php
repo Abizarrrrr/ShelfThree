@@ -1,44 +1,61 @@
 <?php
-// Ambil path URL bersih dari .htaccess
 $url = isset($_GET['url']) ? rtrim($_GET['url'], '/') : '';
 $method = $_SERVER['REQUEST_METHOD'];
+$baseUrl = defined('BASE_URL') ? BASE_URL : '/shelfthree/public';
 
-// ==========================================================
-// A. ROUTING REST API (Format JSON untuk pengujian Postman)
-// ==========================================================
-if (strpos($url, 'api/') === 0) {
+if (strpos($url, 'api/') === 0 || $url === 'api') {
     $api = new ApiController();
-    $segments = explode('/', $url); // Contoh: ['api', 'loans', '1', 'return']
+    $segments = explode('/', $url);
     $resource = $segments[1] ?? '';
     $id = $segments[2] ?? null;
     $action = $segments[3] ?? null;
 
-    if ($resource === 'books') {
-        if ($method === 'GET') $api->getBooks();
-        elseif ($method === 'POST') $api->createBook();
-        elseif ($method === 'PUT' && $id) $api->updateBook($id);
-        elseif ($method === 'DELETE' && $id) $api->deleteBook($id);
-        else $api->sendJson(405, ['status' => 'error', 'message' => 'Metode HTTP tidak diizinkan']);
+    if ($resource === 'books' && $action === null) {
+        if ($method === 'GET' && $id === null) {
+            $api->getBooks();
+        } elseif ($method === 'GET' && $id !== null) {
+            $api->getBookById($id);
+        } elseif ($method === 'POST' && $id === null) {
+            $api->createBook();
+        } elseif ($method === 'PUT' && $id !== null) {
+            $api->updateBook($id);
+        } elseif ($method === 'DELETE' && $id !== null) {
+            $api->deleteBook($id);
+        } else {
+            $api->sendJson(405, [
+                'status' => 'error',
+                'message' => 'Metode HTTP tidak diizinkan untuk endpoint books',
+                'data' => null
+            ]);
+        }
     } elseif ($resource === 'loans') {
-        if ($method === 'POST') $api->borrowBook();
-        elseif ($method === 'PUT' && $id && $action === 'return') $api->returnBook($id);
-        else $api->sendJson(405, ['status' => 'error', 'message' => 'Metode HTTP tidak diizinkan']);
+        if ($method === 'POST' && $id === null && $action === null) {
+            $api->borrowBook();
+        } elseif ($method === 'PUT' && $id !== null && $action === 'return') {
+            $api->returnBook($id);
+        } else {
+            $api->sendJson(405, [
+                'status' => 'error',
+                'message' => 'Metode HTTP tidak diizinkan untuk endpoint loans',
+                'data' => null
+            ]);
+        }
     } else {
-        $api->sendJson(404, ['status' => 'error', 'message' => 'Endpoint REST API tidak ditemukan']);
+        $api->sendJson(404, [
+            'status' => 'error',
+            'message' => 'Endpoint REST API tidak ditemukan',
+            'data' => null
+        ]);
     }
     exit;
 }
 
-// ==========================================================
-// B. ROUTING HALAMAN WEB (Antarmuka Mahasiswa & Petugas)
-// ==========================================================
 $authController = new AuthController();
 $bookController = new BookController();
 $loanController = new LoanController();
 $petugasController = new PetugasController();
 
 switch ($url) {
-    // Autentikasi
     case '':
     case 'login':
         if ($method === 'POST') $authController->login();
@@ -52,7 +69,6 @@ switch ($url) {
         $authController->logout();
         break;
 
-    // Halaman Mahasiswa
     case 'books':
         $bookController->index();
         break;
@@ -60,21 +76,40 @@ switch ($url) {
         $loanController->index();
         break;
     case 'loans/borrow':
-        if ($method === 'POST') $loanController->borrow();
+        if ($method === 'POST') {
+            $loanController->borrow();
+        } else {
+            header("Location: " . $baseUrl . "/books");
+            exit;
+        }
         break;
 
-    // Halaman Dashboard Petugas
     case 'petugas/dashboard':
         $petugasController->dashboard();
         break;
     case 'petugas/return':
-        if ($method === 'POST') $petugasController->confirmReturn();
+        if ($method === 'POST') {
+            $petugasController->confirmReturn();
+        } else {
+            header("Location: " . $baseUrl . "/petugas/dashboard");
+            exit;
+        }
         break;
     case 'petugas/books/store':
-        if ($method === 'POST') $petugasController->storeBook();
+        if ($method === 'POST') {
+            $petugasController->storeBook();
+        } else {
+            header("Location: " . $baseUrl . "/petugas/dashboard");
+            exit;
+        }
         break;
     case 'petugas/books/add-stock':
-        if ($method === 'POST') $petugasController->addStock();
+        if ($method === 'POST') {
+            $petugasController->addStock();
+        } else {
+            header("Location: " . $baseUrl . "/petugas/dashboard");
+            exit;
+        }
         break;
 
     default:
