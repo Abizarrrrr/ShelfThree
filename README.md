@@ -2,23 +2,61 @@
 
 Proyek Akhir UAS Mata Kuliah **Perancangan dan Pemrograman Web** — Program Studi Ilmu Komputer, Universitas Negeri Jakarta (Kelompok 3 - Ilkom B 2025).
 
-## Fitur Utama & Alur Bisnis
+
+**Anggota Kelompok & Peran**
+---
+
+|  Nama Anggota  |  NIM  |  Peran Utama & Tanggung Jawab  |
+|  :---  |  :---:  |  :--  | 
+|  Adrian Restu Permana  |  1313625075  |  Koordinator & Front-end Developer  |
+|  Muhammad Rubens Ardian Vito  |  1313625047  |  Front-end Developer  |
+|  Hafiz Fayadh Ahmad  |  1313625042  |  Back-end / Controller  |
+|  Muhammad Fazian Abizar  |  1313625068  |  Back-end / Controller  |
+|  Satya Firman Ashari  |  1313625041  |  Model / Integrasi Data  |
+|  Muhamad Argo Iman  |  1313625055  |  REST API Developer  |
+
+
+**Fitur Utama & Alur Bisnis**
+---
+
 1. **Mahasiswa:** Registrasi, login, pencarian katalog buku & lokasi rak fisik, peminjaman mandiri (durasi 7 hari), serta pemantauan riwayat pinjaman.
 2. **Auto-Suspend Keterlambatan:** Jika mahasiswa melewati tanggal jatuh tempo, akun otomatis disuspend (tidak dapat meminjam buku baru) hingga buku dikembalikan dan dikonfirmasi petugas.
 3. **Petugas:** Login ke dashboard petugas untuk mengonfirmasi pengembalian buku fisik (memulihkan stok & membuka suspend mahasiswa) serta mengelola koleksi/stok buku.
 
-## Cara Menjalankan di Localhost (XAMPP / Laragon)
-1. Ekstrak folder `shelfthree` ke dalam folder `htdocs` (XAMPP) atau `www` (Laragon) sehingga path menjadi `htdocs/shelfthree`.
-2. Jalankan **Apache** dan **MySQL**.
-3. Buka `http://localhost/phpmyadmin`, masuk ke tab **Import**, lalu pilih file `database.sql` (database `shelfthree_db` dan tabel akan otomatis dibuat).
-4. Buka browser dan akses: `http://localhost/shelfthree/public/login`
 
-## Akun Demo (Password semua akun: `password123`)
+**Tech Stack**
+---
+* **Bahasa Pemrograman:** PHP Native
+* **Arsitektur:** Model-View-Controller (MVC)
+* **Basis Data:** MySQL / MariaDB
+* **Antarmuka:** HTML, CSS, JavaScript
+* **Server Lokal:** XAMPP / Laragon
+* **Editor:** Visual Studio Code
+
+
+**Penempatan File**
+---
+
+1. **Controller:** File PHP pengatur alur logika aplikasi serta penghubung antara Model dan View di folder 'app/Controllers/'.
+2. **Model:** File PHP penghubung database di folder 'app/Models/'.
+3. **View:** File struktur tampilan (PHP) di folder 'app/Views/'.
+4. **Assets (Public):** File pengatur style tampilan yaitu CSS di 'public/css/' , gambar di 'public/img/', dan JS di 'public/js/'.
+5. **REST API, Konfigurasi & Routing:** Pengaturan API di 'app/Controllers/Api/', connection di folder 'config/', dan URL di folder 'routes/'.
+
+***Catatan:** file .gitkeep di beberapa folder hanya berfungsi agar folder kosong tetap terdeteksi dalam Git.*
+
+
+**Akun Demo (Password semua akun: `password123`)**
+---
+
 - **Mahasiswa Aktif:** NIM `1313625075` (Adrian Restu Permana)
 - **Mahasiswa Terkena Simulasi Auto-Suspend:** NIM `1313625041` (Satya Firman Ashari — memiliki 1 buku terlambat)
 - **Petugas Perpustakaan:** Username `petugas01`
 
-## Daftar Endpoint REST API (Pengujian Postman)
+
+**Daftar Endpoint REST API (Pengujian Postman)**
+---
+
 Base URL: `http://localhost/shelfthree/public`
 
 1. `GET /api/books` — Menampilkan seluruh katalog buku.
