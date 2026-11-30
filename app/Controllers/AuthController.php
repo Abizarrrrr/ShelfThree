@@ -1,16 +1,19 @@
 <?php
 class AuthController {
     private $userModel;
+    private $baseUrl;
 
     public function __construct() {
         $db = (new Database())->getConnection();
         $this->userModel = new UserModel($db);
+        $this->baseUrl = defined('BASE_URL') ? BASE_URL : '/shelfthree/public';
     }
 
     public function showLogin() {
-        // Jika sudah login, arahkan sesuai peran
         if (isset($_SESSION['user'])) {
-            $target = ($_SESSION['user']['role'] === 'petugas') ? '/shelfthree/public/petugas/dashboard' : '/shelfthree/public/books';
+            $target = ($_SESSION['user']['role'] === 'petugas')
+                ? $this->baseUrl . '/petugas/dashboard'
+                : $this->baseUrl . '/books';
             header("Location: " . $target);
             exit;
         }
@@ -23,7 +26,7 @@ class AuthController {
 
         if (empty($identifier) || empty($password)) {
             $_SESSION['error'] = "NIM/Username dan password wajib diisi.";
-            header("Location: /shelfthree/public/login");
+            header("Location: " . $this->baseUrl . "/login");
             exit;
         }
 
@@ -36,17 +39,16 @@ class AuthController {
                 'role' => $user['role']
             ];
 
-            // Arahkan halaman berdasarkan role pengguna
             if ($user['role'] === 'petugas') {
-                header("Location: /shelfthree/public/petugas/dashboard");
+                header("Location: " . $this->baseUrl . "/petugas/dashboard");
             } else {
-                header("Location: /shelfthree/public/books");
+                header("Location: " . $this->baseUrl . "/books");
             }
             exit;
         }
 
         $_SESSION['error'] = "NIM/Username atau password salah.";
-        header("Location: /shelfthree/public/login");
+        header("Location: " . $this->baseUrl . "/login");
         exit;
     }
 
@@ -61,25 +63,25 @@ class AuthController {
 
         if (empty($nim) || empty($nama) || empty($password)) {
             $_SESSION['error'] = "Semua kolom pendaftaran wajib diisi.";
-            header("Location: /shelfthree/public/register");
+            header("Location: " . $this->baseUrl . "/register");
             exit;
         }
 
         if ($this->userModel->findByNimOrUsername($nim)) {
             $_SESSION['error'] = "NIM sudah terdaftar. Silakan langsung login.";
-            header("Location: /shelfthree/public/register");
+            header("Location: " . $this->baseUrl . "/register");
             exit;
         }
 
         $this->userModel->createMahasiswa($nim, $nama, $password);
         $_SESSION['success'] = "Registrasi berhasil! Silakan login menggunakan NIM Anda.";
-        header("Location: /shelfthree/public/login");
+        header("Location: " . $this->baseUrl . "/login");
         exit;
     }
 
     public function logout() {
         session_destroy();
-        header("Location: /shelfthree/public/login");
+        header("Location: " . $this->baseUrl . "/login");
         exit;
     }
 }
