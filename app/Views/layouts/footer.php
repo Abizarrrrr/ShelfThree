@@ -1,4 +1,4 @@
 </main>
-<script src="/shelfthree/public/js/app.js"></script>
+<script src="<?= htmlspecialchars($baseUrl) ?>/js/app.js"></script>
 </body>
 </html>
