@@ -14,6 +14,7 @@ Proyek Akhir UAS Mata Kuliah **Perancangan dan Pemrograman Web** — Program Stu
 |  Muhammad Fazian Abizar  |  1313625068  |  Back-end / Controller  |
 |  Satya Firman Ashari  |  1313625041  |  Model / Integrasi Data  |
 |  Muhamad Argo Iman  |  1313625055  |  REST API Developer  |
+|  Muhammad Albagir | 1313625070    |   REST API Developer  |
 
 
 **Fitur Utama & Alur Bisnis**
