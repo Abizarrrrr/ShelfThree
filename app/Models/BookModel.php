@@ -6,7 +6,6 @@ class BookModel {
         $this->conn = $db;
     }
 
-    // Ambil semua buku (mendukung pencarian judul, penulis, atau kategori)
     public function getAll($keyword = '') {
         if (!empty($keyword)) {
             $stmt = $this->conn->prepare("SELECT * FROM books WHERE judul LIKE :kw OR penulis LIKE :kw OR kategori LIKE :kw ORDER BY id DESC");
@@ -51,13 +50,19 @@ class BookModel {
         return $stmt->execute([':id' => $id]);
     }
 
-    // Kurangi stok 1 saat mahasiswa meminjam buku
-    public function decreaseStock($id) {
-        $stmt = $this->conn->prepare("UPDATE books SET stok = stok - 1 WHERE id = :id AND stok > 0");
-        return $stmt->execute([':id' => $id]);
+    public function hasActiveLoansOrHistory($id) {
+        $stmt = $this->conn->prepare("SELECT COUNT(*) AS total FROM loans WHERE book_id = :id");
+        $stmt->execute([':id' => $id]);
+        $row = $stmt->fetch();
+        return ((int)$row['total'] > 0);
     }
 
-    // Tambah stok (default +1 saat pengembalian dikonfirmasi petugas)
+    public function decreaseStock($id) {
+        $stmt = $this->conn->prepare("UPDATE books SET stok = stok - 1 WHERE id = :id AND stok > 0");
+        $stmt->execute([':id' => $id]);
+        return ($stmt->rowCount() > 0);
+    }
+
     public function increaseStock($id, $amount = 1) {
         $stmt = $this->conn->prepare("UPDATE books SET stok = stok + :amount WHERE id = :id");
         return $stmt->execute([':amount' => $amount, ':id' => $id]);
