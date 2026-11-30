@@ -2,65 +2,56 @@
 class LoanController {
     private $loanModel;
     private $bookModel;
+    private $baseUrl;
 
     public function __construct() {
         $db = (new Database())->getConnection();
         $this->loanModel = new LoanModel($db);
         $this->bookModel = new BookModel($db);
+        $this->baseUrl = defined('BASE_URL') ? BASE_URL : '/shelfthree/public';
     }
 
-    // Halaman Daftar Pinjaman & Riwayat Mahasiswa
     public function index() {
         if (!isset($_SESSION['user']) || $_SESSION['user']['role'] !== 'mahasiswa') {
-            header("Location: /shelfthree/public/login");
+            header("Location: " . $this->baseUrl . "/login");
             exit;
         }
 
         $userId = $_SESSION['user']['id'];
         $loans = $this->loanModel->getByUser($userId);
         $isSuspended = $this->loanModel->isUserSuspended($userId);
+        $activeLoanCount = $this->loanModel->countActiveLoans($userId);
+        $maxActiveLoans = LoanModel::MAX_ACTIVE_LOANS;
 
         require_once __DIR__ . '/../Views/loans/index.php';
     }
 
-    // Proses Peminjaman Buku Secara Mandiri oleh Mahasiswa
     public function borrow() {
         if (!isset($_SESSION['user']) || $_SESSION['user']['role'] !== 'mahasiswa') {
-            header("Location: /shelfthree/public/login");
+            header("Location: " . $this->baseUrl . "/login");
             exit;
         }
 
         $userId = $_SESSION['user']['id'];
         $bookId = $_POST['book_id'] ?? null;
+        $book = $bookId ? $this->bookModel->findById($bookId) : null;
 
-        // 1. Validasi Auto-Suspend: Tolak peminjaman jika ada buku terlambat
-        if ($this->loanModel->isUserSuspended($userId)) {
-            $_SESSION['error'] = "Peminjaman ditolak! Akun Anda sedang disuspend karena ada buku yang melewati jatuh tempo. Kembalikan buku ke petugas terlebih dahulu.";
-            header("Location: /shelfthree/public/books");
+        if (!$book) {
+            $_SESSION['error'] = "Buku tidak ditemukan.";
+            header("Location: " . $this->baseUrl . "/books");
             exit;
         }
 
-        // 2. Validasi ketersediaan stok buku
-        $book = $this->bookModel->findById($bookId);
-        if (!$book || $book['stok'] <= 0) {
-            $_SESSION['error'] = "Stok buku sedang habis.";
-            header("Location: /shelfthree/public/books");
+        $hasil = $this->loanModel->borrowBookTransaction($userId, $bookId);
+        if (!$hasil['status']) {
+            $_SESSION['error'] = $hasil['message'];
+            header("Location: " . $this->baseUrl . "/books");
             exit;
         }
 
-        // 3. Validasi agar tidak meminjam buku yang sama dua kali secara bersamaan
-        if ($this->loanModel->isAlreadyBorrowed($userId, $bookId)) {
-            $_SESSION['error'] = "Anda sedang meminjam buku ini. Kembalikan terlebih dahulu sebelum meminjam kembali.";
-            header("Location: /shelfthree/public/books");
-            exit;
-        }
-
-        // 4. Catat peminjaman & kurangi stok buku
-        $this->loanModel->createLoan($userId, $bookId);
-        $this->bookModel->decreaseStock($bookId);
-
-        $_SESSION['success'] = "Berhasil meminjam '" . $book['judul'] . "'. Silakan ambil buku di " . $book['kode_rak'] . " (Jatuh tempo 7 hari).";
-        header("Location: /shelfthree/public/loans");
+        $kodeTiket = sprintf('#TR-%04d', $hasil['loan_id']);
+        $_SESSION['success'] = "Tiket " . $kodeTiket . " terbit! Berhasil meminjam '" . $book['judul'] . "'. Ambil buku di " . $book['kode_rak'] . " dan tunjukkan tiket ini ke petugas pintu keluar.";
+        header("Location: " . $this->baseUrl . "/loans");
         exit;
     }
 }
