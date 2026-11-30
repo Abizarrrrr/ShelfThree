@@ -1,7 +1,9 @@
-CREATE DATABASE IF NOT EXISTS shelfthree_db;
+CREATE DATABASE IF NOT EXISTS shelfthree_db
+  CHARACTER SET utf8mb4
+  COLLATE utf8mb4_unicode_ci;
+
 USE shelfthree_db;
 
--- 1. Tabel Pengguna (Mahasiswa & Petugas)
 CREATE TABLE users (
     id INT AUTO_INCREMENT PRIMARY KEY,
     nim_username VARCHAR(30) NOT NULL UNIQUE,
@@ -9,19 +11,18 @@ CREATE TABLE users (
     password VARCHAR(255) NOT NULL,
     role ENUM('mahasiswa', 'petugas') NOT NULL DEFAULT 'mahasiswa',
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-);
+) ENGINE=InnoDB;
 
--- 2. Tabel Koleksi Buku
 CREATE TABLE books (
     id INT AUTO_INCREMENT PRIMARY KEY,
     judul VARCHAR(150) NOT NULL,
     penulis VARCHAR(100) NOT NULL,
     kategori VARCHAR(50) NOT NULL,
     kode_rak VARCHAR(20) NOT NULL,
-    stok INT NOT NULL DEFAULT 0
-);
+    stok INT NOT NULL DEFAULT 0,
+    CONSTRAINT chk_books_stok_non_negative CHECK (stok >= 0)
+) ENGINE=InnoDB;
 
--- 3. Tabel Transaksi Peminjaman & Pengembalian
 CREATE TABLE loans (
     id INT AUTO_INCREMENT PRIMARY KEY,
     user_id INT NOT NULL,
@@ -30,17 +31,15 @@ CREATE TABLE loans (
     jatuh_tempo DATE NOT NULL,
     tanggal_kembali DATE NULL,
     status ENUM('dipinjam', 'dikembalikan') NOT NULL DEFAULT 'dipinjam',
-    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
-    FOREIGN KEY (book_id) REFERENCES books(id) ON DELETE CASCADE
-);
+    CONSTRAINT fk_loans_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE RESTRICT ON UPDATE CASCADE,
+    CONSTRAINT fk_loans_book FOREIGN KEY (book_id) REFERENCES books(id) ON DELETE RESTRICT ON UPDATE CASCADE
+) ENGINE=InnoDB;
 
--- Data Dummy Akun Demo (Password semua akun: password123)
 INSERT INTO users (nim_username, nama, password, role) VALUES
-('1313625075', 'Adrian Restu Permana', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'mahasiswa'),
-('1313625041', 'Satya Firman Ashari', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'mahasiswa'),
+('1313625001', 'Budi Santoso', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'mahasiswa'),
+('1313625002', 'Siti Aminah', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'mahasiswa'),
 ('petugas01', 'Petugas Perpustakaan', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'petugas');
 
--- Data Dummy Buku
 INSERT INTO books (judul, penulis, kategori, kode_rak, stok) VALUES
 ('Clean Code', 'Robert C. Martin', 'Pemrograman', 'Rak A-1', 3),
 ('Database System Concepts', 'Abraham Silberschatz', 'Basis Data', 'Rak B-2', 2),
@@ -48,6 +47,5 @@ INSERT INTO books (judul, penulis, kategori, kode_rak, stok) VALUES
 ('Introduction to Algorithms', 'Thomas H. Cormen', 'Algoritma', 'Rak A-4', 1),
 ('Don''t Make Me Think', 'Steve Krug', 'UI/UX Design', 'Rak C-1', 0);
 
--- Data Dummy Peminjaman Terlambat (Untuk simulasi fitur Auto-Suspend pada akun Satya - 1313625041)
 INSERT INTO loans (user_id, book_id, tanggal_pinjam, jatuh_tempo, status) VALUES
 (2, 2, DATE_SUB(CURDATE(), INTERVAL 10 DAY), DATE_SUB(CURDATE(), INTERVAL 3 DAY), 'dipinjam');
