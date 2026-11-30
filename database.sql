@@ -11,7 +11,7 @@ CREATE TABLE users (
     password VARCHAR(255) NOT NULL,
     role ENUM('mahasiswa', 'petugas') NOT NULL DEFAULT 'mahasiswa',
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-) ENGINE=InnoDB;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE books (
     id INT AUTO_INCREMENT PRIMARY KEY,
@@ -21,7 +21,7 @@ CREATE TABLE books (
     kode_rak VARCHAR(20) NOT NULL,
     stok INT NOT NULL DEFAULT 0,
     CONSTRAINT chk_books_stok_non_negative CHECK (stok >= 0)
-) ENGINE=InnoDB;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE loans (
     id INT AUTO_INCREMENT PRIMARY KEY,
@@ -33,12 +33,12 @@ CREATE TABLE loans (
     status ENUM('dipinjam', 'dikembalikan') NOT NULL DEFAULT 'dipinjam',
     CONSTRAINT fk_loans_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE RESTRICT ON UPDATE CASCADE,
     CONSTRAINT fk_loans_book FOREIGN KEY (book_id) REFERENCES books(id) ON DELETE RESTRICT ON UPDATE CASCADE
-) ENGINE=InnoDB;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 INSERT INTO users (nim_username, nama, password, role) VALUES
-('1313625001', 'Budi Santoso', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'mahasiswa'),
-('1313625002', 'Siti Aminah', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'mahasiswa'),
-('petugas01', 'Petugas Perpustakaan', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'petugas');
+('1313625001', 'Budi Santoso', '$2y$10$XNBt1DQkSBdAXO5kAHV3jOnXqW9hrd9ttNB4sB/yzVadTFWdaTORi', 'mahasiswa'),
+('1313625002', 'Siti Aminah', '$2y$10$XNBt1DQkSBdAXO5kAHV3jOnXqW9hrd9ttNB4sB/yzVadTFWdaTORi', 'mahasiswa'),
+('petugas01', 'Petugas Perpustakaan', '$2y$10$XNBt1DQkSBdAXO5kAHV3jOnXqW9hrd9ttNB4sB/yzVadTFWdaTORi', 'petugas');
 
 INSERT INTO books (judul, penulis, kategori, kode_rak, stok) VALUES
 ('Clean Code', 'Robert C. Martin', 'Pemrograman', 'Rak A-1', 3),
