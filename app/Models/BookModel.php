@@ -46,6 +46,12 @@ class BookModel {
         ]);
     }
 
+    public function hasActiveLoansOrHistory($id) {
+        $stmt = $this->conn->prepare("SELECT COUNT(*) FROM loans WHERE book_id = :id");
+        $stmt->execute([':id'=>$id]);
+        return $stmt->fetchColumn()>0;
+    }
+
     public function delete($id) {
         $stmt = $this->conn->prepare("DELETE FROM books WHERE id = :id");
         return $stmt->execute([':id' => $id]);
