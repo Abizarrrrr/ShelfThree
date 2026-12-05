@@ -16,11 +16,14 @@ class BookController {
             exit;
         }
 
+        $userId = $_SESSION['user']['id'];
         $keyword = trim($_GET['search'] ?? '');
         $books = $this->bookModel->getAll($keyword);
 
-        // Cek apakah akun mahasiswa sedang terkena auto-suspend
-        $isSuspended = $this->loanModel->isUserSuspended($_SESSION['user']['id']);
+        // Cek apakah akun mahasiswa sedang terkena auto-suspend, daftar ID buku yang sedang dipinjam, dan jumlah kuota aktif
+        $isSuspended = $this->loanModel->isUserSuspended($userId);
+        $activeBookId = $this->loanModel->getActiveBookId($userId);
+        $activeLoanCount = count($activeBookId);
 
         require_once __DIR__ . '/../Views/books/index.php';
     }
