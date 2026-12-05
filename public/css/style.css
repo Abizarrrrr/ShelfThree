@@ -1,5 +1,6 @@
 * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-body { margin: 0; background-color: #f4f6f9; color: #1f2937; }
+body { margin: 0; background-color: #f4f6f9; color: #1f2937; min-height: 100vh; display: flex; flex-direction: column; }
+main.container { width: 100%; flex: 1; }
 .container { max-width: 1050px; margin: 0 auto; padding: 0 20px 40px; }
 
 .navbar { background-color: #1e293b; color: #fff; padding: 14px 0; margin-bottom: 25px; }
@@ -55,3 +56,11 @@ body { margin: 0; background-color: #f4f6f9; color: #1f2937; }
 
 .add-book-form { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 15px; background: #fff; padding: 15px; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
 .add-book-form input { padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 5px; flex: 1; min-width: 140px; }
+
+/* Footer */
+.site-footer { margin-top: 40px; }
+.footer-scene { position: relative; aspect-ratio: 4 / 1; background: url('../img/footer-bg.jpg') center / 100% 100% no-repeat; image-rendering: pixelated; }
+.footer-char { position: absolute; bottom: 2%; height: max(45%, 64px); }
+.footer-left { left: 25%; }
+.footer-right { right: 25%; }
+.footer-bar { background: #1e293b; color: #cbd5e1; text-align: center; padding: 14px 20px; font-size: 0.9rem; }
