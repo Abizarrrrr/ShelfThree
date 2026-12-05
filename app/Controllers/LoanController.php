@@ -55,7 +55,14 @@ class LoanController {
             exit;
         }
 
-        // 4. Catat peminjaman & kurangi stok buku
+        //4. Validasi batas maksimal 2 buku aktif dipinjam
+        if ($this->loanModel->countActiveLoans($userId) >= 2) {
+            $_SESSION['error'] = "Anda hanya boleh meminjam maksimal 2 buku secara bersamaan.";
+            header("Location: /shelfthree/public/books");
+            exit;
+        }
+
+        // 5. Catat peminjaman & kurangi stok buku
         $this->loanModel->createLoan($userId, $bookId);
         $this->bookModel->decreaseStock($bookId);
 

@@ -60,6 +60,21 @@ class LoanModel {
         return $stmt->fetch() ? true : false;
     }
 
+    //Hitung total buku yang sedang aktif dipinjam oleh mahasiswa
+    public function countActiveLoans($userId) {
+        $stmt = $this->conn->prepare("SELECT COUNT(*) AS total FROM loans WHERE user_id = :user_id AND status = 'dipinjam'");
+        $stmt->execute([':user_id'=>$userId]);
+        $row = $stmt->fetch();
+        return(int)$row['total'];
+    }
+
+    //Ambil array daftar book_id yang sedang dipinjam mahasiswa
+    public function getActiveBookId($userId) {
+        $stmt = $this->conn->prepare("SELECT book_id FROM loans WHERE user_id = :user_id AND status = 'dipinjam'");
+        $stmt->execute([':user_id'=>$userId]);
+        return $stmt->fetchAll(PDO::FETCH_COLUMN);
+    }
+
     // Catat peminjaman baru (Jatuh tempo otomatis +7 hari dari hari ini)
     public function createLoan($userId, $bookId) {
         $tanggalPinjam = date('Y-m-d');
