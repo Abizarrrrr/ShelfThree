@@ -3,7 +3,7 @@ USE shelfthree_db;
 
 -- 1. Tabel Pengguna (Mahasiswa & Petugas)
 CREATE TABLE users (
-    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT AUTO_INCREMENT PRIMARY KEY,
     nim_username VARCHAR(30) NOT NULL UNIQUE,
     nama VARCHAR(100) NOT NULL,
     password VARCHAR(255) NOT NULL,
@@ -13,7 +13,7 @@ CREATE TABLE users (
 
 -- 2. Tabel Koleksi Buku
 CREATE TABLE books (
-    id INT AUTO_INCREMENT PRIMARY KEY,
+    book_id INT AUTO_INCREMENT PRIMARY KEY,
     judul VARCHAR(150) NOT NULL,
     penulis VARCHAR(100) NOT NULL,
     kategori VARCHAR(50) NOT NULL,
@@ -30,8 +30,8 @@ CREATE TABLE loans (
     jatuh_tempo DATE NOT NULL,
     tanggal_kembali DATE NULL,
     status ENUM('dipinjam', 'dikembalikan') NOT NULL DEFAULT 'dipinjam',
-    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
-    FOREIGN KEY (book_id) REFERENCES books(id) ON DELETE CASCADE
+    FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE RESTRICT,
+    FOREIGN KEY (book_id) REFERENCES books(book_id) ON DELETE RESTRICT
 );
 
 -- Data Dummy Akun Demo (Password semua akun: password123)
