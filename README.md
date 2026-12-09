@@ -20,13 +20,14 @@ Proyek Akhir UAS Mata Kuliah **Perancangan dan Pemrograman Web** — Program Stu
 **Fitur Utama & Alur Bisnis**
 ---
 
-1. **Mahasiswa:** Registrasi, login, pencarian katalog buku & lokasi rak fisik, peminjaman mandiri (durasi 7 hari), serta pemantauan riwayat pinjaman.
+1. **Mahasiswa:** Registrasi, login, pencarian katalog buku & lokasi rak fisik, peminjaman mandiri (durasi 7 hari, maksimal 2 buku berbeda secara bersamaan), serta pemantauan riwayat pinjaman.
 2. **Auto-Suspend Keterlambatan:** Jika mahasiswa melewati tanggal jatuh tempo, akun otomatis disuspend (tidak dapat meminjam buku baru) hingga buku dikembalikan dan dikonfirmasi petugas.
 3. **Petugas:** Login ke dashboard petugas untuk mengonfirmasi pengembalian buku fisik (memulihkan stok & membuka suspend mahasiswa) serta mengelola koleksi/stok buku.
 
 
 **Tech Stack**
 ---
+
 * **Bahasa Pemrograman:** PHP Native
 * **Arsitektur:** Model-View-Controller (MVC)
 * **Basis Data:** MySQL / MariaDB
@@ -38,13 +39,20 @@ Proyek Akhir UAS Mata Kuliah **Perancangan dan Pemrograman Web** — Program Stu
 **Penempatan File**
 ---
 
-1. **Controller:** File PHP pengatur alur logika aplikasi serta penghubung antara Model dan View di folder 'app/Controllers/'.
-2. **Model:** File PHP penghubung database di folder 'app/Models/'.
-3. **View:** File struktur tampilan (PHP) di folder 'app/Views/'.
-4. **Assets (Public):** File pengatur style tampilan yaitu CSS di 'public/css/' , gambar di 'public/img/', dan JS di 'public/js/'.
-5. **REST API, Konfigurasi & Routing:** Pengaturan API di 'app/Controllers/Api/', connection di folder 'config/', dan URL di folder 'routes/'.
+1. **Controller:** File PHP pengatur alur logika aplikasi serta penghubung antara Model dan View di folder `app/Controllers/`.
+2. **Model:** File PHP penghubung database di folder `app/Models/`.
+3. **View:** File struktur tampilan (PHP) di folder `app/Views/`.
+4. **Assets (Public):** File pengatur style tampilan yaitu CSS di folder `public/css/`, gambar di `public/img/`, dan JavaScript di `public/js/`.
+5. **REST API, Konfigurasi & Routing:** File pengaturan API di folder `app/Controllers/`, connection di `config/`, dan URL di `routes/`.
 
-***Catatan:** file .gitkeep di beberapa folder hanya berfungsi agar folder kosong tetap terdeteksi dalam Git.*
+
+**Cara Instalasi & Menjalankan Web (Lokal)**
+---
+
+1. *Clone repository* atau meletakkan folder di `xampp/htdocs` atau `laragon/www`.
+2. Aktifkan server lokal dengan menjalankan layanan Apache dan MySQL melalui XAMPP atau Laragon.
+3. Import database `database.sql` di phpMyAdmin apabila belum dibuat.
+4. Jalankan web dengan membuka `http://localhost/shelfthree/public`di browser.
 
 
 **Akun Demo (Password semua akun: `password123`)**
