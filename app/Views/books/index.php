@@ -33,7 +33,7 @@
                     <button class="btn btn-disabled btn-block" disabled>Akun Disuspend</button>
                 <?php elseif ($book['stok'] > 0): ?>
                     <form action="/shelfthree/public/loans/borrow" method="POST" onsubmit="return confirmPinjam('<?= htmlspecialchars($book['judul']) ?>', '<?= htmlspecialchars($book['kode_rak']) ?>')">
-                        <input type="hidden" name="book_id" value="<?= $book['id'] ?>">
+                        <input type="hidden" name="book_id" value="<?= $book['book_id'] ?>">
                         <button type="submit" class="btn btn-primary btn-block">Pinjam Buku</button>
                     </form>
                 <?php else: ?>

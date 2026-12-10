@@ -30,7 +30,7 @@ class AuthController {
         $user = $this->userModel->findByNimOrUsername($identifier);
         if ($user && password_verify($password, $user['password'])) {
             $_SESSION['user'] = [
-                'id' => $user['id'],
+                'id' => $user['user_id'],
                 'nim_username' => $user['nim_username'],
                 'nama' => $user['nama'],
                 'role' => $user['role']

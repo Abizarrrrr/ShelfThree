@@ -3,7 +3,7 @@ USE shelfthree_db;
 
 -- 1. Tabel Pengguna (Mahasiswa & Petugas)
 CREATE TABLE users (
-    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT AUTO_INCREMENT PRIMARY KEY,
     nim_username VARCHAR(30) NOT NULL UNIQUE,
     nama VARCHAR(100) NOT NULL,
     password VARCHAR(255) NOT NULL,
@@ -13,7 +13,7 @@ CREATE TABLE users (
 
 -- 2. Tabel Koleksi Buku
 CREATE TABLE books (
-    id INT AUTO_INCREMENT PRIMARY KEY,
+    book_id INT AUTO_INCREMENT PRIMARY KEY,
     judul VARCHAR(150) NOT NULL,
     penulis VARCHAR(100) NOT NULL,
     kategori VARCHAR(50) NOT NULL,
@@ -30,15 +30,15 @@ CREATE TABLE loans (
     jatuh_tempo DATE NOT NULL,
     tanggal_kembali DATE NULL,
     status ENUM('dipinjam', 'dikembalikan') NOT NULL DEFAULT 'dipinjam',
-    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
-    FOREIGN KEY (book_id) REFERENCES books(id) ON DELETE CASCADE
+    FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE RESTRICT,
+    FOREIGN KEY (book_id) REFERENCES books(book_id) ON DELETE RESTRICT
 );
 
 -- Data Dummy Akun Demo (Password semua akun: password123)
 INSERT INTO users (nim_username, nama, password, role) VALUES
-('1313625075', 'Adrian Restu Permana', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'mahasiswa'),
-('1313625041', 'Satya Firman Ashari', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'mahasiswa'),
-('petugas01', 'Petugas Perpustakaan', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'petugas');
+('1313625075', 'Adrian Restu Permana', '$2y$12$x/57Kx7hLDcz6Ig2qJleSuaqOhLkSbnKMEi781ZVzHPRxy3RDdR2W', 'mahasiswa'),
+('1313625041', 'Satya Firman Ashari', '$2y$12$x/57Kx7hLDcz6Ig2qJleSuaqOhLkSbnKMEi781ZVzHPRxy3RDdR2W', 'mahasiswa'),
+('petugas01', 'Petugas Perpustakaan', '$2y$12$x/57Kx7hLDcz6Ig2qJleSuaqOhLkSbnKMEi781ZVzHPRxy3RDdR2W', 'petugas');
 
 -- Data Dummy Buku
 INSERT INTO books (judul, penulis, kategori, kode_rak, stok) VALUES

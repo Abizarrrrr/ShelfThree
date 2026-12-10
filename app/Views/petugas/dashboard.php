@@ -83,7 +83,7 @@
                     <td><strong><?= (int)$book['stok'] ?></strong></td>
                     <td>
                         <form action="/shelfthree/public/petugas/books/add-stock" method="POST">
-                            <input type="hidden" name="book_id" value="<?= $book['id'] ?>">
+                            <input type="hidden" name="book_id" value="<?= $book['book_id'] ?>">
                             <button type="submit" class="btn btn-primary btn-sm">+1 Stok</button>
                         </form>
                     </td>
