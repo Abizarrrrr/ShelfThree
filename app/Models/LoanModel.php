@@ -25,7 +25,7 @@ class LoanModel {
         $sql = "SELECT loans.*, books.judul, books.penulis, books.kode_rak,
                        (loans.status = 'dipinjam' AND loans.jatuh_tempo < CURDATE()) AS is_terlambat
                 FROM loans 
-                JOIN books ON loans.book_id = books.id 
+                JOIN books ON loans.book_id = books.book_id
                 WHERE loans.user_id = :user_id 
                 ORDER BY loans.id DESC";
         $stmt = $this->conn->prepare($sql);
@@ -39,8 +39,8 @@ class LoanModel {
                        books.judul, books.kode_rak,
                        (loans.jatuh_tempo < CURDATE()) AS is_terlambat
                 FROM loans
-                JOIN users ON loans.user_id = users.id
-                JOIN books ON loans.book_id = books.id
+                JOIN users ON loans.user_id = users.user_id
+                JOIN books ON loans.book_id = books.book_id
                 WHERE loans.status = 'dipinjam'
                 ORDER BY loans.jatuh_tempo ASC";
         $stmt = $this->conn->query($sql);
