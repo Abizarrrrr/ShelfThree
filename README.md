@@ -1,6 +1,11 @@
 # ShelfThree — Sistem Peminjaman & Pengembalian Buku Perpustakaan
 
 Proyek Akhir UAS Mata Kuliah **Perancangan dan Pemrograman Web** — Program Studi Ilmu Komputer, Universitas Negeri Jakarta (Kelompok 3 - Ilkom B 2025).
+<br>
+
+**ShelfThree** adalah aplikasi web sistem peminjaman dan manajemen inventaris buku perpustakaan yang menghubungkan layanan peminjaman mandiri mahasiswa dengan kontrol serta validasi pengembalian oleh petugas.
+
+**Link Website:** https://shelfthree.ct.ws/
 
 
 **Anggota Kelompok & Peran**
@@ -36,14 +41,12 @@ Proyek Akhir UAS Mata Kuliah **Perancangan dan Pemrograman Web** — Program Stu
 * **Editor:** Visual Studio Code
 
 
-**Penempatan File**
+**Kebutuhan Perangkat Lunak**
 ---
 
-1. **Controller:** File PHP pengatur alur logika aplikasi serta penghubung antara Model dan View di folder `app/Controllers/`.
-2. **Model:** File PHP penghubung database di folder `app/Models/`.
-3. **View:** File struktur tampilan (PHP) di folder `app/Views/`.
-4. **Assets (Public):** File pengatur style tampilan yaitu CSS di folder `public/css/`, gambar di `public/img/`, dan JavaScript di `public/js/`.
-5. **REST API, Konfigurasi & Routing:** File pengaturan API di folder `app/Controllers/`, connection di `config/`, dan URL di `routes/`.
+* **Web Server & Database:** XAMPP atau Laragon (mendukung Apache dan MySQL/MariaDB)
+* **Web Browser:** Google Chrome, Mozilla Firefox, atau Microsoft Edge
+* **Tools Tambahan (Opsional):** Visual Studio Code & Thunder Client (untuk pengujian REST API)
 
 
 **Cara Instalasi & Menjalankan Web (Lokal)**
