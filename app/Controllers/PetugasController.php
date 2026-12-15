@@ -9,7 +9,6 @@ class PetugasController {
         $this->bookModel = new BookModel($db);
     }
 
-    // Pastikan hanya user dengan role 'petugas' yang bisa mengakses
     private function authorizePetugas() {
         if (!isset($_SESSION['user']) || $_SESSION['user']['role'] !== 'petugas') {
             header("Location: /shelfthree/public/login");
@@ -17,7 +16,6 @@ class PetugasController {
         }
     }
 
-    // Halaman Dashboard Petugas
     public function dashboard() {
         $this->authorizePetugas();
         $activeLoans = $this->loanModel->getAllActiveLoans();
@@ -25,7 +23,6 @@ class PetugasController {
         require_once __DIR__ . '/../Views/petugas/dashboard.php';
     }
 
-    // Konfirmasi Pengembalian Buku Fisik oleh Petugas
     public function confirmReturn() {
         $this->authorizePetugas();
         $loanId = $_POST['loan_id'] ?? null;
@@ -37,7 +34,6 @@ class PetugasController {
             exit;
         }
 
-        // Ubah status menjadi dikembalikan, tambah stok buku +1 (suspend mahasiswa otomatis terlepas)
         $this->loanModel->markAsReturned($loanId);
         $this->bookModel->increaseStock($loan['book_id'], 1);
 
@@ -46,7 +42,6 @@ class PetugasController {
         exit;
     }
 
-    // Tambah Koleksi Buku Baru oleh Petugas
     public function storeBook() {
         $this->authorizePetugas();
         $judul = trim($_POST['judul'] ?? '');
@@ -67,7 +62,6 @@ class PetugasController {
         exit;
     }
 
-    // Tambah +1 Stok Buku yang Sudah Ada
     public function addStock() {
         $this->authorizePetugas();
         $bookId = $_POST['book_id'] ?? null;

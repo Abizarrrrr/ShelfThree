@@ -6,8 +6,6 @@ class LoanModel {
         $this->conn = $db;
     }
 
-    // LOGIKA AUTO-SUSPEND:
-    // Mengecek apakah mahasiswa memiliki buku berstatus 'dipinjam' yang melewati jatuh_tempo hari ini
     public function isUserSuspended($userId) {
         $sql = "SELECT COUNT(*) AS total_terlambat 
                 FROM loans 
@@ -20,7 +18,6 @@ class LoanModel {
         return ($row['total_terlambat'] > 0);
     }
 
-    // Ambil riwayat pinjaman milik mahasiswa tertentu
     public function getByUser($userId) {
         $sql = "SELECT loans.*, books.judul, books.penulis, books.kode_rak,
                        (loans.status = 'dipinjam' AND loans.jatuh_tempo < CURDATE()) AS is_terlambat
@@ -33,7 +30,6 @@ class LoanModel {
         return $stmt->fetchAll();
     }
 
-    // Ambil seluruh pinjaman yang masih aktif/terlambat untuk Dashboard Petugas
     public function getAllActiveLoans() {
         $sql = "SELECT loans.*, users.nim_username, users.nama AS nama_mahasiswa, 
                        books.judul, books.kode_rak,
@@ -53,14 +49,12 @@ class LoanModel {
         return $stmt->fetch();
     }
 
-    // Cegah mahasiswa meminjam judul buku yang sama jika masih dipinjam
     public function isAlreadyBorrowed($userId, $bookId) {
         $stmt = $this->conn->prepare("SELECT id FROM loans WHERE user_id = :user_id AND book_id = :book_id AND status = 'dipinjam'");
         $stmt->execute([':user_id' => $userId, ':book_id' => $bookId]);
         return $stmt->fetch() ? true : false;
     }
 
-    //Hitung total buku yang sedang aktif dipinjam oleh mahasiswa
     public function countActiveLoans($userId) {
         $stmt = $this->conn->prepare("SELECT COUNT(*) AS total FROM loans WHERE user_id = :user_id AND status = 'dipinjam'");
         $stmt->execute([':user_id'=>$userId]);
@@ -68,14 +62,12 @@ class LoanModel {
         return(int)$row['total'];
     }
 
-    //Ambil array daftar book_id yang sedang dipinjam mahasiswa
     public function getActiveBookId($userId) {
         $stmt = $this->conn->prepare("SELECT book_id FROM loans WHERE user_id = :user_id AND status = 'dipinjam'");
         $stmt->execute([':user_id'=>$userId]);
         return $stmt->fetchAll(PDO::FETCH_COLUMN);
     }
 
-    // Catat peminjaman baru (Jatuh tempo otomatis +7 hari dari hari ini)
     public function createLoan($userId, $bookId) {
         $tanggalPinjam = date('Y-m-d');
         $jatuhTempo = date('Y-m-d', strtotime('+7 days'));
@@ -89,7 +81,6 @@ class LoanModel {
         ]);
     }
 
-    // Konfirmasi pengembalian oleh petugas
     public function markAsReturned($loanId) {
         $tanggalKembali = date('Y-m-d');
         $stmt = $this->conn->prepare("UPDATE loans SET status = 'dikembalikan', tanggal_kembali = :tgl_kembali WHERE id = :id");

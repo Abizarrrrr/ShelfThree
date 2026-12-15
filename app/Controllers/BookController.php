@@ -9,7 +9,6 @@ class BookController {
         $this->loanModel = new LoanModel($db);
     }
 
-    // Halaman Katalog Buku untuk Mahasiswa
     public function index() {
         if (!isset($_SESSION['user']) || $_SESSION['user']['role'] !== 'mahasiswa') {
             header("Location: /shelfthree/public/login");
@@ -20,7 +19,6 @@ class BookController {
         $keyword = trim($_GET['search'] ?? '');
         $books = $this->bookModel->getAll($keyword);
 
-        // Cek apakah akun mahasiswa sedang terkena auto-suspend, daftar ID buku yang sedang dipinjam, dan jumlah kuota aktif
         $isSuspended = $this->loanModel->isUserSuspended($userId);
         $activeBookId = $this->loanModel->getActiveBookId($userId);
         $activeLoanCount = count($activeBookId);

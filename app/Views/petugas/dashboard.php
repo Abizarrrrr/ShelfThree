@@ -3,7 +3,6 @@
 <h2>Dashboard Petugas Perpustakaan</h2>
 <p class="subtitle">Kelola konfirmasi pengembalian buku mahasiswa dan penambahan stok koleksi buku.</p>
 
-<!-- BAGIAN 1: DAFTAR PEMINJAMAN AKTIF & KONFIRMASI PENGEMBALIAN -->
 <div class="section-box">
     <h3>1. Daftar Peminjaman Berlangsung & Terlambat</h3>
     <table class="data-table">
@@ -50,7 +49,6 @@
     </table>
 </div>
 
-<!-- BAGIAN 2: KELOLA STOK & TAMBAH KOLEKSI BUKU -->
 <div class="section-box" style="margin-top: 35px;">
     <h3>2. Tambah Koleksi Buku Baru & Kelola Stok</h3>
     <form action="/shelfthree/public/petugas/books/store" method="POST" class="add-book-form">

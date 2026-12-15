@@ -6,7 +6,6 @@ class UserModel {
         $this->conn = $db;
     }
 
-    // Cari pengguna berdasarkan NIM (mahasiswa) atau Username (petugas)
     public function findByNimOrUsername($identifier) {
         $stmt = $this->conn->prepare("SELECT * FROM users WHERE nim_username = :id LIMIT 1");
         $stmt->execute([':id' => $identifier]);
@@ -19,7 +18,6 @@ class UserModel {
         return $stmt->fetch();
     }
 
-    // Registrasi akun baru khusus mahasiswa
     public function createMahasiswa($nim, $nama, $password) {
         $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
         $stmt = $this->conn->prepare("INSERT INTO users (nim_username, nama, password, role) VALUES (:nim, :nama, :password, 'mahasiswa')");

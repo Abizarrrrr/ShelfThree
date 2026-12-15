@@ -1,5 +1,4 @@
 <?php
-// Konfigurasi koneksi database MySQL menggunakan PDO
 class Database {
     private $host = "localhost";
     private $db_name = "shelfthree_db";

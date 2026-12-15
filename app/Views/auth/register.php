@@ -1,4 +1,4 @@
-<?php $hideSiteFooter = true; // tanpa footer karakter di halaman ini ?>
+<?php $hideSiteFooter = true; ?>
 <?php require_once __DIR__ . '/../layouts/header.php'; ?>
 <div class="auth-card">
     <h2>Registrasi Mahasiswa</h2>

@@ -1,6 +1,6 @@
 </main>
 
-<?php /* Footer karakter GIF + latar kampus. Halaman login & register menyetel $hideSiteFooter = true agar footer tidak tampil. */ ?>
+<?php ?>
 <?php if (empty($hideSiteFooter)): ?>
 <footer class="site-footer">
     <div class="footer-scene" aria-hidden="true">
