@@ -18,13 +18,11 @@ class ApiController {
         exit;
     }
 
-    // 1. GET /api/books
     public function getBooks() {
         $books = $this->bookModel->getAll();
         $this->sendJson(200, ['status' => 'success', 'data' => $books]);
     }
 
-    // 2. POST /api/books
     public function createBook() {
         $input = json_decode(file_get_contents("php://input"), true);
         if (empty($input['judul']) || empty($input['penulis']) || empty($input['kategori']) || empty($input['kode_rak']) || !isset($input['stok'])) {
@@ -35,7 +33,6 @@ class ApiController {
         $this->sendJson(201, ['status' => 'success', 'message' => 'Buku berhasil ditambahkan ke katalog']);
     }
 
-    // 3. PUT /api/books/{id}
     public function updateBook($id) {
         $book = $this->bookModel->findById($id);
         if (!$book) {
@@ -53,7 +50,6 @@ class ApiController {
         $this->sendJson(200, ['status' => 'success', 'message' => 'Data buku berhasil diperbarui']);
     }
 
-    // 4. DELETE /api/books/{id}
     public function deleteBook($id) {
         $book = $this->bookModel->findById($id);
         if (!$book) {
@@ -63,8 +59,7 @@ class ApiController {
         $this->bookModel->delete($id);
         $this->sendJson(200, ['status' => 'success', 'message' => 'Buku berhasil dihapus']);
     }
-
-    // 5. POST /api/loans (Mencatat peminjaman mandiri dengan cek stok & auto-suspend)
+ 
     public function borrowBook() {
         $input = json_decode(file_get_contents("php://input"), true);
         $userId = $input['user_id'] ?? null;
@@ -92,8 +87,7 @@ class ApiController {
         $this->bookModel->decreaseStock($bookId);
         $this->sendJson(201, ['status' => 'success', 'message' => 'Peminjaman berhasil dicatat. Jatuh tempo pengembalian: 7 hari']);
     }
-
-    // 6. PUT /api/loans/{id}/return (Konfirmasi pengembalian oleh petugas)
+ 
     public function returnBook($id) {
         $loan = $this->loanModel->findById($id);
         if (!$loan || $loan['status'] === 'dikembalikan') {

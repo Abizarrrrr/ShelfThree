@@ -1,14 +1,10 @@
 <?php
-// Ambil path URL bersih dari .htaccess
 $url = isset($_GET['url']) ? rtrim($_GET['url'], '/') : '';
 $method = $_SERVER['REQUEST_METHOD'];
 
-// ==========================================================
-// A. ROUTING REST API (Format JSON untuk pengujian Postman)
-// ==========================================================
 if (strpos($url, 'api/') === 0) {
     $api = new ApiController();
-    $segments = explode('/', $url); // Contoh: ['api', 'loans', '1', 'return']
+    $segments = explode('/', $url); 
     $resource = $segments[1] ?? '';
     $id = $segments[2] ?? null;
     $action = $segments[3] ?? null;
@@ -29,16 +25,12 @@ if (strpos($url, 'api/') === 0) {
     exit;
 }
 
-// ==========================================================
-// B. ROUTING HALAMAN WEB (Antarmuka Mahasiswa & Petugas)
-// ==========================================================
 $authController = new AuthController();
 $bookController = new BookController();
 $loanController = new LoanController();
 $petugasController = new PetugasController();
 
 switch ($url) {
-    // Autentikasi
     case '':
     case 'login':
         if ($method === 'POST') $authController->login();
@@ -52,7 +44,6 @@ switch ($url) {
         $authController->logout();
         break;
 
-    // Halaman Mahasiswa
     case 'books':
         $bookController->index();
         break;
@@ -63,7 +54,6 @@ switch ($url) {
         if ($method === 'POST') $loanController->borrow();
         break;
 
-    // Halaman Dashboard Petugas
     case 'petugas/dashboard':
         $petugasController->dashboard();
         break;

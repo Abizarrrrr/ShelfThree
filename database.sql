@@ -1,7 +1,6 @@
 CREATE DATABASE IF NOT EXISTS shelfthree_db;
 USE shelfthree_db;
 
--- 1. Tabel Pengguna (Mahasiswa & Petugas)
 CREATE TABLE users (
     user_id INT AUTO_INCREMENT PRIMARY KEY,
     nim_username VARCHAR(30) NOT NULL UNIQUE,
@@ -11,7 +10,6 @@ CREATE TABLE users (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
--- 2. Tabel Koleksi Buku
 CREATE TABLE books (
     book_id INT AUTO_INCREMENT PRIMARY KEY,
     judul VARCHAR(150) NOT NULL,
@@ -21,7 +19,6 @@ CREATE TABLE books (
     stok INT NOT NULL DEFAULT 0
 );
 
--- 3. Tabel Transaksi Peminjaman & Pengembalian
 CREATE TABLE loans (
     id INT AUTO_INCREMENT PRIMARY KEY,
     user_id INT NOT NULL,
@@ -34,13 +31,11 @@ CREATE TABLE loans (
     FOREIGN KEY (book_id) REFERENCES books(book_id) ON DELETE RESTRICT
 );
 
--- Data Dummy Akun Demo (Password semua akun: password123)
 INSERT INTO users (nim_username, nama, password, role) VALUES
 ('1313625075', 'Adrian Restu Permana', '$2y$12$x/57Kx7hLDcz6Ig2qJleSuaqOhLkSbnKMEi781ZVzHPRxy3RDdR2W', 'mahasiswa'),
 ('1313625041', 'Satya Firman Ashari', '$2y$12$x/57Kx7hLDcz6Ig2qJleSuaqOhLkSbnKMEi781ZVzHPRxy3RDdR2W', 'mahasiswa'),
 ('petugas01', 'Petugas Perpustakaan', '$2y$12$x/57Kx7hLDcz6Ig2qJleSuaqOhLkSbnKMEi781ZVzHPRxy3RDdR2W', 'petugas');
 
--- Data Dummy Buku
 INSERT INTO books (judul, penulis, kategori, kode_rak, stok) VALUES
 ('Clean Code', 'Robert C. Martin', 'Pemrograman', 'Rak A-1', 3),
 ('Database System Concepts', 'Abraham Silberschatz', 'Basis Data', 'Rak B-2', 2),
@@ -48,6 +43,5 @@ INSERT INTO books (judul, penulis, kategori, kode_rak, stok) VALUES
 ('Introduction to Algorithms', 'Thomas H. Cormen', 'Algoritma', 'Rak A-4', 1),
 ('Don''t Make Me Think', 'Steve Krug', 'UI/UX Design', 'Rak C-1', 0);
 
--- Data Dummy Peminjaman Terlambat (Untuk simulasi fitur Auto-Suspend pada akun Satya - 1313625041)
 INSERT INTO loans (user_id, book_id, tanggal_pinjam, jatuh_tempo, status) VALUES
 (2, 2, DATE_SUB(CURDATE(), INTERVAL 10 DAY), DATE_SUB(CURDATE(), INTERVAL 3 DAY), 'dipinjam');

@@ -8,7 +8,6 @@ class AuthController {
     }
 
     public function showLogin() {
-        // Jika sudah login, arahkan sesuai peran
         if (isset($_SESSION['user'])) {
             $target = ($_SESSION['user']['role'] === 'petugas') ? '/shelfthree/public/petugas/dashboard' : '/shelfthree/public/books';
             header("Location: " . $target);
@@ -36,7 +35,6 @@ class AuthController {
                 'role' => $user['role']
             ];
 
-            // Arahkan halaman berdasarkan role pengguna
             if ($user['role'] === 'petugas') {
                 header("Location: /shelfthree/public/petugas/dashboard");
             } else {
